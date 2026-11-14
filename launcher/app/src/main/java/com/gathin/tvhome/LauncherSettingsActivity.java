@@ -39,6 +39,10 @@ public final class LauncherSettingsActivity extends Activity {
     private TextView advancedChoice;
     private TextView followThemeChoice;
     private TextView openOnStartChoice;
+    private TextView nightChoice;
+    private TextView nightStrengthChoice;
+    private TextView nightRampChoice;
+    private TextView nightPermissionChoice;
     private int columns;
     private int rowsBelowDock;
     private int dockOpacity;
@@ -157,7 +161,8 @@ public final class LauncherSettingsActivity extends Activity {
             if (!hasOnTvChoices()) return;
             choices.edit().remove("columns").remove(Config.ROWS_BELOW_DOCK_KEY).remove("animations")
                     .remove("advanced_effects").remove(Config.WALLPAPER_CHOICE_KEY)
-                    .remove(Config.DOCK_OPACITY_KEY).remove(Config.CLOCK_FORMAT_KEY).remove(OpenOnStart.KEY).commit();
+                    .remove(Config.DOCK_OPACITY_KEY).remove(Config.CLOCK_FORMAT_KEY).remove(OpenOnStart.KEY)
+                    .remove(RemoteButtonMap.PREFS_KEY).commit();
             Config current = Config.load(this);
             columns = current.columns;
             rowsBelowDock = current.rowsBelowDock;
@@ -167,6 +172,28 @@ public final class LauncherSettingsActivity extends Activity {
             advancedEffects = current.animations && current.advancedEffects;
             changed();
             refresh();
+        });
+        findViewById(R.id.remoteButtonsChoice).setOnClickListener(v ->
+                open(new Intent(this, RemoteButtonsActivity.class)));
+        nightChoice = findViewById(R.id.nightChoice);
+        nightStrengthChoice = findViewById(R.id.nightStrengthChoice);
+        nightRampChoice = findViewById(R.id.nightRampChoice);
+        nightPermissionChoice = findViewById(R.id.nightPermissionChoice);
+        nightChoice.setOnClickListener(v -> {
+            boolean on = choices.getBoolean(NightGlowService.KEY_ON, true);
+            choices.edit().putBoolean(NightGlowService.KEY_ON, !on).apply();
+            syncNightService();
+            refresh();
+        });
+        nightStrengthChoice.setOnClickListener(v -> pickNightStrength());
+        nightRampChoice.setOnClickListener(v -> pickNightRamp());
+        nightPermissionChoice.setOnClickListener(v -> {
+            try {
+                startActivity(new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+                        android.net.Uri.parse("package:" + getPackageName())));
+            } catch (ActivityNotFoundException | SecurityException e) {
+                Toast.makeText(this, R.string.not_available, Toast.LENGTH_LONG).show();
+            }
         });
         findViewById(R.id.defaultHomeChoice).setOnClickListener(v ->
                 open(new Intent(this, HomeSettingsActivity.class)));
@@ -285,6 +312,82 @@ public final class LauncherSettingsActivity extends Activity {
                 choices.getLong(Config.SETTINGS_REVISION_KEY, 0) + 1).apply();
     }
 
+    @Override
+    protected void onResume() {
+        super.onResume();
+        // The overlay permission may have been granted while the owner was in the TV's settings.
+        syncNightService();
+        refreshNight();
+    }
+
+    /** The night filter follows the sun while it is on; off stops the layer and its service at once. */
+    private void syncNightService() {
+        if (choices.getBoolean(NightGlowService.KEY_ON, true)) NightGlowService.start(this);
+        else NightGlowService.stop(this);
+    }
+
+    private void refreshNight() {
+        boolean on = choices.getBoolean(NightGlowService.KEY_ON, true);
+        nightChoice.setText(getString(R.string.night_glow_state, getString(on ? R.string.on : R.string.off)));
+        nightStrengthChoice.setText(getString(R.string.night_strength,
+                choices.getInt(NightGlowService.KEY_PERCENT, NightGlow.DEFAULT_PERCENT)));
+        nightRampChoice.setText(getString(R.string.night_ramp, rampLabel(
+                choices.getInt(NightGlowService.KEY_RAMP, NightGlow.DEFAULT_RAMP))));
+        nightStrengthChoice.setEnabled(on);
+        nightStrengthChoice.setAlpha(on ? 1f : 0.5f);
+        nightRampChoice.setEnabled(on);
+        nightRampChoice.setAlpha(on ? 1f : 0.5f);
+        nightPermissionChoice.setVisibility(on && !Settings.canDrawOverlays(this) ? View.VISIBLE : View.GONE);
+    }
+
+    private void pickNightStrength() {
+        int[] values = {20, 25, 30, NightGlow.DEFAULT_PERCENT, 40, 45, 50, NightGlow.MAX_PERCENT};
+        String[] labels = new String[values.length];
+        int current = choices.getInt(NightGlowService.KEY_PERCENT, NightGlow.DEFAULT_PERCENT);
+        int checked = 0;
+        for (int i = 0; i < values.length; i++) {
+            labels[i] = values[i] + "%";
+            if (values[i] == current) checked = i;
+        }
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.night_glow)
+                .setSingleChoiceItems(labels, checked, (dialog, which) -> {
+                    dialog.dismiss();
+                    choices.edit().putInt(NightGlowService.KEY_PERCENT, values[which]).apply();
+                    syncNightService();
+                    refreshNight();
+                })
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
+    }
+
+    private void pickNightRamp() {
+        int[] values = {30, 60, 90, NightGlow.DEFAULT_RAMP, 180, NightGlow.MAX_RAMP};
+        String[] labels = new String[values.length];
+        int current = choices.getInt(NightGlowService.KEY_RAMP, NightGlow.DEFAULT_RAMP);
+        int checked = 0;
+        for (int i = 0; i < values.length; i++) {
+            labels[i] = rampLabel(values[i]);
+            if (values[i] == current) checked = i;
+        }
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.night_ramp_title)
+                .setSingleChoiceItems(labels, checked, (dialog, which) -> {
+                    dialog.dismiss();
+                    choices.edit().putInt(NightGlowService.KEY_RAMP, values[which]).apply();
+                    syncNightService();
+                    refreshNight();
+                })
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
+    }
+
+    /** "90 min", "2 h": the fade-in after sunset, in the units that read best. */
+    private String rampLabel(int minutes) {
+        if (minutes < 60) return getString(R.string.night_ramp_minutes, minutes);
+        return getString(R.string.night_ramp_hours, minutes / 60);
+    }
+
     private void setAdvanced(boolean enabled) {
         advancedEffects = enabled;
         choices.edit().putBoolean("advanced_effects", enabled).apply();
@@ -318,13 +421,15 @@ public final class LauncherSettingsActivity extends Activity {
                         : getString(R.string.wallpaper_theme_default)));
         openOnStartChoice.setText(getString(R.string.open_on_start_state, openOnStartLabel()));
         followThemeChoice.setSelected(!hasOnTvChoices());
+        refreshNight();
     }
 
     private boolean hasOnTvChoices() {
         return choices.contains("columns") || choices.contains(Config.ROWS_BELOW_DOCK_KEY)
                 || choices.contains("animations") || choices.contains("advanced_effects")
                 || choices.contains(Config.WALLPAPER_CHOICE_KEY) || choices.contains(Config.DOCK_OPACITY_KEY)
-                || choices.contains(Config.CLOCK_FORMAT_KEY) || choices.contains(OpenOnStart.KEY);
+                || choices.contains(Config.CLOCK_FORMAT_KEY) || choices.contains(OpenOnStart.KEY)
+                || choices.contains(RemoteButtonMap.PREFS_KEY);
     }
 
     private void open(Intent intent) {

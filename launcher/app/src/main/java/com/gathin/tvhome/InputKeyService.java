@@ -2,11 +2,13 @@ package com.gathin.tvhome;
 
 import android.accessibilityservice.AccessibilityService;
 import android.content.ActivityNotFoundException;
+import android.content.Context;
 import android.content.Intent;
 import android.view.KeyEvent;
 import android.view.accessibility.AccessibilityEvent;
 import java.util.Collections;
 import java.util.Map;
+import java.util.function.BiConsumer;
 
 /**
  * Maps the remote's Input button to the system input switcher, from any app. Remotes such as the Chromecast voice
@@ -15,6 +17,9 @@ import java.util.Map;
  * input_key_keycodes (config.xml or a theme) open the input switcher the same way, and app_keys start an app (a
  * YouTube button that only the stock launcher answered). Every other key passes through untouched.
  * Opt-in: INPUT_KEY_SERVICE=1 build-and-install.sh (or -InputKeyService on Windows) enables it.
+ *
+ * <p>app_keys also comes from the owner's own list, saved on the TV by RemoteButtonsActivity; {@link
+ * #reload(Context)} re-reads it after a change, so a button can be remapped while the helper stays bound.
  */
 public class InputKeyService extends AccessibilityService {
 
@@ -37,6 +42,9 @@ public class InputKeyService extends AccessibilityService {
     /** The bound helper, for global actions Home's own key path asks for (RemoteKeys). */
     static InputKeyService running;
 
+    /** RemoteButtonsActivity's "press a button" wait: the next key goes here and no further (null when none). */
+    private static BiConsumer<Integer, Integer> capture;
+
     @Override
     protected void onServiceConnected() {
         super.onServiceConnected();
@@ -46,6 +54,13 @@ public class InputKeyService extends AccessibilityService {
         // restore_key_services: note that this helper runs, so Home can put it back after a force stop.
         repairRecord = config.restoreKeyServices;
         if (repairRecord) ServiceRepair.connected(this, getClass());
+        readKeys(config);
+        // gamepad_passthrough and volume_pauses_filter, off by default.
+        if (gamepads == null) gamepads = GamepadPassthrough.start(this, config);
+    }
+
+    /** The key tables, from a freshly loaded config; also used when the owner changes app_keys on the TV. */
+    private void readKeys(Config config) {
         inputKeycodes = config.inputKeycodes;
         consumeVolumeKeys = config.consumeVolumeKeys;
         appKeys = RemoteKeys.parseAppKeys(config.appKeys);
@@ -55,8 +70,25 @@ public class InputKeyService extends AccessibilityService {
         holdAppScancodes = RemoteKeys.parseHoldAppScancodes(config.appKeys);
         frontAppKeys = RemoteKeys.parseFrontAppKeys(config.appKeys);
         frontAppScancodes = RemoteKeys.parseFrontAppScancodes(config.appKeys);
-        // gamepad_passthrough and volume_pauses_filter, off by default.
-        if (gamepads == null) gamepads = GamepadPassthrough.start(this, config);
+    }
+
+    /** The owner changed the buttons on the TV: answer them at once, without unbinding the helper. */
+    void reloadKeys() {
+        readKeys(Config.load(this));
+    }
+
+    /** Tells the bound helper to re-read its list; a no-op when it is not enabled. */
+    static void reload(Context ctx) {
+        if (running != null) running.reloadKeys();
+    }
+
+    /** Waits for the next key press: it is consumed and handed to {@code sink} as (keyCode, scanCode). */
+    static void capture(BiConsumer<Integer, Integer> sink) {
+        capture = sink;
+    }
+
+    static void cancelCapture() {
+        capture = null;
     }
 
     private boolean isInputKey(int keyCode) {
@@ -67,6 +99,13 @@ public class InputKeyService extends AccessibilityService {
 
     @Override
     protected boolean onKeyEvent(KeyEvent event) {
+        // The button picker comes first: the owner is choosing a button, so nothing else should happen.
+        BiConsumer<Integer, Integer> sink = capture;
+        if (sink != null && event.getAction() == KeyEvent.ACTION_DOWN && event.getRepeatCount() == 0) {
+            capture = null;
+            sink.accept(event.getKeyCode(), event.getScanCode());
+            return true;
+        }
         if (consumeVolumeKeys && VolumeKeys.handle(this, event)) return true;
         // A scancode entry is more specific than any keycode, so it goes first.
         if (RemoteKeys.handle(this, event, RemoteKeys.tap(appScancodes.get(event.getScanCode()),
@@ -96,6 +135,7 @@ public class InputKeyService extends AccessibilityService {
     @Override
     public void onDestroy() {
         if (running == this) running = null;
+        capture = null;
         RemoteKeys.release(this);
         if (gamepads != null) gamepads.stop();
         if (consumeVolumeKeys) VolumeKeys.stop();

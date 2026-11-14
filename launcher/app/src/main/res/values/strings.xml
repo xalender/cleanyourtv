@@ -158,4 +158,60 @@
     <string name="clock_format_system">System</string>
     <string name="clock_format_12">12-hour</string>
     <string name="clock_format_24">24-hour</string>
+
+    <!-- Remote buttons (RemoteButtonsActivity): the owner's own app_keys, changed on the TV. -->
+    <string name="remote_buttons">Remote buttons</string>
+    <string name="remote_buttons_help">Pick a button and what it opens. Changes apply at once, without rebuilding anything.</string>
+    <string name="remote_buttons_off">The buttons helper is off: enable \"Clean Your TV\" under Settings > Accessibility to capture buttons.</string>
+    <string name="remote_row">%1$s  →  %2$s</string>
+    <string name="remote_none_mapped">No button is mapped yet.</string>
+    <string name="remote_add">Add a button…</string>
+    <string name="remote_reset">Back to the theme buttons</string>
+    <string name="remote_enable_service">Enable the buttons helper</string>
+    <string name="remote_change_app">Open an app…</string>
+    <string name="remote_change_action">Do an action…</string>
+    <string name="remote_target_none">Do not open anything</string>
+    <string name="remote_nothing">Nothing</string>
+    <string name="remote_pick_app">Which app?</string>
+    <string name="remote_pick_action">Which action?</string>
+    <string name="remote_press">Press a button</string>
+    <string name="remote_press_help">Point the remote and press the button you want to map.</string>
+    <string name="remote_press_timeout">No button arrived; try again.</string>
+    <string name="remote_captured">Button: %1$s</string>
+    <string name="remote_saved">Saved: the button works that way now.</string>
+    <string name="remote_removed">Button unmapped.</string>
+    <string name="remote_service_needed">Enable the buttons helper first: Settings > Accessibility > Clean Your TV.</string>
+    <string name="remote_scan_button">Button %1$d</string>
+    <string name="remote_key_button">Key %1$s</string>
+    <string name="remote_scan_379">YouTube</string>
+    <string name="remote_scan_398">Red</string>
+    <string name="remote_scan_399">Green</string>
+    <string name="remote_scan_400">Yellow</string>
+    <string name="remote_scan_401">Blue</string>
+    <string name="remote_target_input">TV input</string>
+    <string name="remote_target_inputs">Input menu</string>
+    <string name="remote_target_back">Back</string>
+    <string name="remote_target_home">Home</string>
+    <string name="remote_target_recents">Recent apps</string>
+    <string name="remote_target_mute">Mute</string>
+    <string name="remote_target_sleep">Sleep (standby)</string>
+    <string name="remote_target_screensaver">Screensaver</string>
+    <string name="remote_target_settings">TV settings</string>
+    <string name="remote_target_wifi">Wi-Fi settings</string>
+    <string name="remote_target_library">App library</string>
+    <string name="remote_target_ignore">Do nothing</string>
+
+    <!-- Night filter (NightGlowService): a warm layer that follows the sun. -->
+    <string name="night_glow">Night filter</string>
+    <string name="night_glow_state">Night filter: %1$s</string>
+    <string name="night_strength">Strength at night: %1$d%%</string>
+    <string name="night_ramp">Fade-in after sunset: %1$s</string>
+    <string name="night_ramp_title">How long the fade-in takes</string>
+    <string name="night_ramp_minutes">%1$d min</string>
+    <string name="night_ramp_hours">%1$d h</string>
+    <string name="night_help">Warm, soft layer that fades in from a little before sunset and out after sunrise, worked out on the TV from config.xml\'s latitude and longitude. Nothing leaves the TV.</string>
+    <string name="night_overlay_permission">Allow drawing over other apps</string>
+    <string name="night_title">Night filter</string>
+    <string name="night_text">Following the sun</string>
+    <string name="night_channel">Night filter</string>
 </resources>

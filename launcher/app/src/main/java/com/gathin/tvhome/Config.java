@@ -676,6 +676,9 @@ final class Config {
         SharedPreferences choices = ctx.getSharedPreferences(SETTINGS_NAME, Context.MODE_PRIVATE);
         // Unmounted storage looks like a theme reset; compare only once the file is readable.
         if (mounted) syncThemeChoices(choices, dir, file);
+        // The remote buttons the owner set on the TV (Launcher settings > Remote buttons) win over the theme's
+        // and config.xml's entries for the same button, so a button can be changed without a rebuild.
+        appKeys = RemoteButtonMap.merge(appKeys, choices.getString(RemoteButtonMap.PREFS_KEY, ""));
         int chosenColumns = choices.getInt("columns", columns);
         if (chosenColumns >= 4 && chosenColumns <= 7) columns = chosenColumns;
         int chosenRows = choices.getInt(ROWS_BELOW_DOCK_KEY, rowsBelow);
