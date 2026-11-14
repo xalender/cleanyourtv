@@ -1085,6 +1085,8 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         updateClockVisibility();
         clockRefresh.start();   // with timeReceiver: while Home is visible, paused or not
         tileRefresh.onStart();
+        // The night filter follows the sun whether or not its settings were opened; Home is what runs at boot.
+        NightGlowService.start(this);
     }
 
     @Override

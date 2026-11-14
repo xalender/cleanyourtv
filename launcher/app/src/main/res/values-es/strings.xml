@@ -149,4 +149,60 @@
     <string name="clock_format_system">Sistema</string>
     <string name="clock_format_12">12 horas</string>
     <string name="clock_format_24">24 horas</string>
+
+    <!-- Botones del mando: los app_keys propios, cambiados desde la TV. -->
+    <string name="remote_buttons">Botones del mando</string>
+    <string name="remote_buttons_help">Elige un botón y qué abre. Los cambios se aplican al instante, sin recompilar nada.</string>
+    <string name="remote_buttons_off">El servicio de botones está apagado: actívalo en Ajustes > Accesibilidad > Clean Your TV para capturar botones.</string>
+    <string name="remote_row">%1$s  →  %2$s</string>
+    <string name="remote_none_mapped">Todavía no hay ningún botón asignado.</string>
+    <string name="remote_add">Añadir un botón…</string>
+    <string name="remote_reset">Volver a los botones del tema</string>
+    <string name="remote_enable_service">Activar el servicio de botones</string>
+    <string name="remote_change_app">Abrir una app…</string>
+    <string name="remote_change_action">Hacer una acción…</string>
+    <string name="remote_target_none">No abrir nada</string>
+    <string name="remote_nothing">Nada</string>
+    <string name="remote_pick_app">¿Qué app?</string>
+    <string name="remote_pick_action">¿Qué acción?</string>
+    <string name="remote_press">Pulsa un botón</string>
+    <string name="remote_press_help">Apunta al mando y pulsa el botón que quieres asignar.</string>
+    <string name="remote_press_timeout">No llegó ningún botón; inténtalo otra vez.</string>
+    <string name="remote_captured">Botón: %1$s</string>
+    <string name="remote_saved">Guardado: el botón ya hace eso.</string>
+    <string name="remote_removed">Botón sin asignar.</string>
+    <string name="remote_service_needed">Activa primero el servicio de botones: Ajustes > Accesibilidad > Clean Your TV.</string>
+    <string name="remote_scan_button">Botón %1$d</string>
+    <string name="remote_key_button">Tecla %1$s</string>
+    <string name="remote_scan_379">YouTube</string>
+    <string name="remote_scan_398">Rojo</string>
+    <string name="remote_scan_399">Verde</string>
+    <string name="remote_scan_400">Amarillo</string>
+    <string name="remote_scan_401">Azul</string>
+    <string name="remote_target_input">Entrada de TV</string>
+    <string name="remote_target_inputs">Menú de entradas</string>
+    <string name="remote_target_back">Atrás</string>
+    <string name="remote_target_home">Inicio</string>
+    <string name="remote_target_recents">Apps recientes</string>
+    <string name="remote_target_mute">Silencio</string>
+    <string name="remote_target_sleep">Suspender</string>
+    <string name="remote_target_screensaver">Salvapantallas</string>
+    <string name="remote_target_settings">Ajustes de la TV</string>
+    <string name="remote_target_wifi">Ajustes de Wi-Fi</string>
+    <string name="remote_target_library">Biblioteca de apps</string>
+    <string name="remote_target_ignore">No hacer nada</string>
+
+    <!-- Filtro nocturno: capa cálida que sigue al sol. -->
+    <string name="night_glow">Filtro nocturno</string>
+    <string name="night_glow_state">Filtro nocturno: %1$s</string>
+    <string name="night_strength">Intensidad de noche: %1$d%%</string>
+    <string name="night_ramp">Fundido tras la puesta de sol: %1$s</string>
+    <string name="night_ramp_title">Cuánto tarda el fundido</string>
+    <string name="night_ramp_minutes">%1$d min</string>
+    <string name="night_ramp_hours">%1$d h</string>
+    <string name="night_help">Capa cálida y suave que entra poco a poco desde un poco antes de la puesta de sol y se va tras el amanecer, calculada en la TV con la latitud y longitud de config.xml. Nada sale de la TV.</string>
+    <string name="night_overlay_permission">Permitir dibujar sobre otras apps</string>
+    <string name="night_title">Filtro nocturno</string>
+    <string name="night_text">Siguiendo al sol</string>
+    <string name="night_channel">Filtro nocturno</string>
 </resources>
