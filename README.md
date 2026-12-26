@@ -19,9 +19,10 @@
   <a href="docs/PRESS.md"><img src="docs/card.jpg" alt="529 TV models · 145 brands · 32 languages · 575 KB launcher. Featured in TechCrunch, TechRadar, Tom's Guide, Mashable, Android Authority, XDA, FlatpanelsHD, It's FOSS, Phandroid, GIGAZINE, Xataka, WinFuture, Frandroid, Macitynet, Techaeris, TechPP and 579 more: 595 articles from 58 countries. Before: stock Google TV home with a sponsored ad. After: the Clean Your TV launcher. #1 trending repo of the week, Oct 19–25 2026, via trendshift.io." width="800"></a>
 </p>
 
-> **This is a personal fork.** It follows the upstream `main` and carries two additions of its own to
-> the launcher, documented under [The launcher](#the-launcher): **remote buttons you edit on the TV**
-> and a **night filter that follows the sun**. It was built for one set, a Siragon 58DA7000 (KTC
+> **This is a personal fork.** It follows the upstream `main` and carries three additions of its own to
+> the launcher, documented under [The launcher](#the-launcher): **remote buttons you edit on the TV**,
+> a **night filter that follows the sun**, and a **theme library kept on the TV and picked from Launcher
+> settings**. It was built for one set, a Siragon 58DA7000 (KTC
 > `KTC_SIRAGON_4K_SA_21V2`, Android TV 11). Everything else here is upstream's work, unchanged.
 
 ## Start here
@@ -306,11 +307,11 @@ Themes, switches and add-ons together, with screenshots: [cleanyour.tv/addons](h
 **More:** [docs/launcher.md](docs/launcher.md) has the launcher settings page row by row, changing the
 default home, the languages, remote keys, the Clock screensaver, navigation and building it yourself.
 
-<a id="this-fork-buttons-and-the-night-filter"></a>
+<a id="this-fork-buttons-the-night-filter-and-themes"></a>
 <details>
-<summary><b>This fork: remote buttons and the night filter</b></summary>
+<summary><b>This fork: remote buttons, the night filter and themes</b></summary>
 
-Two additions to the launcher, both inside the same APK, both with no network permission and no second app.
+Three additions to the launcher, all inside the same APK, all with no network permission and no second app.
 
 | What | How it works |
 |---|---|
@@ -325,13 +326,15 @@ before sunset, climbs to the chosen strength over the chosen fade-in, stays at n
 after sunrise. Settings: on or off, 20 to 60 % (30 % by default) and a fade-in of 30 minutes to 4 hours (2 hours
 by default). It never takes focus or keys, so the remote keeps working; it is a foreground service with a silent
 notification and it comes back after a reboot or an update. |
+| **Themes** | Launcher settings, *Themes*, lists the themes kept on the TV: one folder per theme under the
+launcher's external files directory, `files/themes/<name>/`, holding only what tools/theme.sh pushes (a
+`config.json` and optionally `wallpaper.jpg` or a `wallpapers/` collection; the 34 folders under `themes/`
+copied there with `adb push`). OK on one copies it over the active overlay files and Home picks it up at once,
+without a computer or a rebuild; *No theme* removes the overlay and leaves the built-in look. `theme_revision`
+moves with every pick, so the on-TV layout and motion choices clear as they do after a push. The theme's
+`dock_apps` is ignored: the dock always keeps this fork's apps from `config.xml`. |
 
-A third one, **Themes**: the themes the fork ships (every folder under `themes/`) are copied to the TV's
-`files/themes/` directory, and Launcher settings, *Themes*, lists them; picking one copies it over the active
-overlay files (config.json, wallpaper.jpg, wallpapers/) and Home picks it up at once, without a computer.
-*No theme* removes the overlay. A theme's `dock_apps` is ignored: the dock always keeps `config.xml`'s apps.
-
-Both need the launcher to hold a permission the TV may hide: the night filter draws over other apps
+The night filter and the buttons need the launcher to hold a permission the TV may hide: the night filter draws over other apps
 (`SYSTEM_ALERT_WINDOW`, granted with `appops` by `install.ps1` in this fork's sibling folder), and the buttons
 need the launcher's accessibility helper, which `restore_key_services` puts back on its own after a force stop.
 
