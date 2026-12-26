@@ -205,4 +205,15 @@
     <string name="night_title">Filtro nocturno</string>
     <string name="night_text">Siguiendo al sol</string>
     <string name="night_channel">Filtro nocturno</string>
+
+    <!-- Temas en la TV (solo fork, ThemeLibrary + ThemesActivity): la biblioteca en files/themes/. -->
+    <string name="themes_title">Temas</string>
+    <string name="themes_state">Temas: %1$s</string>
+    <string name="themes_help">Temas guardados en la TV. Elige uno y Home lo muestra al instante; el dock mantiene sus propias apps. Se añaden copiando carpetas de tema en files/themes/ del launcher.</string>
+    <string name="themes_empty">Aún no hay temas en la TV: copia carpetas de tema en files/themes/ del launcher.</string>
+    <string name="themes_failed">No se pudo aplicar el tema</string>
+    <string name="theme_none">Sin tema (base)</string>
+    <string name="theme_custom">Tema enviado desde la PC</string>
+    <string name="theme_applied">Tema aplicado</string>
+    <string name="theme_cleared">Vuelta al diseño base</string>
 </resources>

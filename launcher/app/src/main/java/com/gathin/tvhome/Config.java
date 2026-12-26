@@ -562,7 +562,8 @@ final class Config {
         JSONObject json = readOverlay(ctx, file, mounted);
         if (json != null) {
             applied = true;
-            dock = stringList(json, "dock_apps", dock);
+            // Fork only: dock_apps in a theme is ignored, so the dock always keeps config.xml's apps (the
+            // Siragon set). A theme picked from ThemeLibrary or pushed from a computer cannot replace it.
             fillDock = bool(json, "fill_dock", fillDock);
             hidden = stringList(json, "hidden_apps", hidden);
             libraryApps = stringList(json, "library_apps", libraryApps);

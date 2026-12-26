@@ -214,4 +214,15 @@
     <string name="night_title">Night filter</string>
     <string name="night_text">Following the sun</string>
     <string name="night_channel">Night filter</string>
+
+    <!-- Themes on the TV (fork only, ThemeLibrary + ThemesActivity): the library under files/themes/. -->
+    <string name="themes_title">Themes</string>
+    <string name="themes_state">Themes: %1$s</string>
+    <string name="themes_help">Themes kept on the TV. Pick one and Home shows it at once; the dock keeps its own apps. More themes are added by copying a theme folder into the launcher\'s files/themes/ directory.</string>
+    <string name="themes_empty">No themes on the TV yet: copy theme folders into the launcher\'s files/themes/ directory.</string>
+    <string name="themes_failed">The theme could not be applied</string>
+    <string name="theme_none">No theme (built-in)</string>
+    <string name="theme_custom">Theme pushed from a computer</string>
+    <string name="theme_applied">Theme applied</string>
+    <string name="theme_cleared">Back to the built-in look</string>
 </resources>

@@ -127,6 +127,14 @@
             android:excludeFromRecents="true"
             android:screenOrientation="landscape" />
 
+        <!-- Themes kept on the TV (fork only): the theme library under files/themes/, picked from Launcher
+             settings. Picking one writes the overlay ThemeLibrary.apply; the dock stays config.xml's. -->
+        <activity
+            android:name=".ThemesActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:screenOrientation="landscape" />
+
         <!-- Night filter: a warm layer over every app whose strength follows the sunset (NightGlow). Visible,
              ongoing, silent notification while it runs; it stops itself when the owner switches it off. -->
         <service

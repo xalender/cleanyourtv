@@ -299,6 +299,7 @@ set is in [Troubleshooting](docs/TROUBLESHOOTING.md).
 | **Remote keys** | Keeps the Input, YouTube and gear buttons working after the stock launcher is gone |
 | **Remote buttons** | Fork only: pick what each remote button opens on the TV itself, without a rebuild |
 | **Night filter** | Fork only: a warm layer over every app that follows the sun, off by day |
+| **Themes** | Fork only: themes kept on the TV and picked from Launcher settings, the dock untouched |
 
 Themes, switches and add-ons together, with screenshots: [cleanyour.tv/addons](https://cleanyour.tv/addons).
 
@@ -324,6 +325,11 @@ before sunset, climbs to the chosen strength over the chosen fade-in, stays at n
 after sunrise. Settings: on or off, 20 to 60 % (30 % by default) and a fade-in of 30 minutes to 4 hours (2 hours
 by default). It never takes focus or keys, so the remote keeps working; it is a foreground service with a silent
 notification and it comes back after a reboot or an update. |
+
+A third one, **Themes**: the themes the fork ships (every folder under `themes/`) are copied to the TV's
+`files/themes/` directory, and Launcher settings, *Themes*, lists them; picking one copies it over the active
+overlay files (config.json, wallpaper.jpg, wallpapers/) and Home picks it up at once, without a computer.
+*No theme* removes the overlay. A theme's `dock_apps` is ignored: the dock always keeps `config.xml`'s apps.
 
 Both need the launcher to hold a permission the TV may hide: the night filter draws over other apps
 (`SYSTEM_ALERT_WINDOW`, granted with `appops` by `install.ps1` in this fork's sibling folder), and the buttons

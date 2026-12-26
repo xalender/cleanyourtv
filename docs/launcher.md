@@ -81,6 +81,10 @@ The launcher's own page has these rows, top to bottom:
   wins over `app_keys` in `config.xml` and over any theme for the same button, so nothing is rebuilt; the
   accessibility helper reads it again at once. Without that helper the row says so and offers to open the
   TV's accessibility page.
+- **Themes**, this fork only: the themes kept under the launcher's `files/themes/` directory on the TV.
+  OK on one copies it over the active overlay (config.json, wallpaper.jpg, wallpapers/) and Home shows it at
+  once; **No theme** goes back to `config.xml`. The theme's `dock_apps` is ignored, so the dock keeps
+  `config.xml`'s apps.
 - **Apps per row** 4, 5, 6 or 7; **Rows below dock** 0 to 3, how many rows of tiles stay visible under the
   dock band; **Dock band opacity** 100%, 70%, 50% or 30%. The last two only do anything while the dock is
   its own row (`dock_row`, on by default).

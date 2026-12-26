@@ -38,6 +38,7 @@ public final class LauncherSettingsActivity extends Activity {
     private TextView animationsChoice;
     private TextView advancedChoice;
     private TextView followThemeChoice;
+    private TextView themeChoice;
     private TextView openOnStartChoice;
     private TextView nightChoice;
     private TextView nightStrengthChoice;
@@ -175,6 +176,8 @@ public final class LauncherSettingsActivity extends Activity {
         });
         findViewById(R.id.remoteButtonsChoice).setOnClickListener(v ->
                 open(new Intent(this, RemoteButtonsActivity.class)));
+        themeChoice = findViewById(R.id.themeChoice);
+        themeChoice.setOnClickListener(v -> open(new Intent(this, ThemesActivity.class)));
         nightChoice = findViewById(R.id.nightChoice);
         nightStrengthChoice = findViewById(R.id.nightStrengthChoice);
         nightRampChoice = findViewById(R.id.nightRampChoice);
@@ -318,6 +321,16 @@ public final class LauncherSettingsActivity extends Activity {
         // The overlay permission may have been granted while the owner was in the TV's settings.
         syncNightService();
         refreshNight();
+        refreshTheme();
+    }
+
+    /** "Themes: aurora", or the built-in look when no overlay is active. */
+    private void refreshTheme() {
+        String active = ThemeLibrary.active(this);
+        if (active.isEmpty()) {
+            active = getString(ThemeLibrary.hasOverlay(this) ? R.string.theme_custom : R.string.theme_none);
+        }
+        themeChoice.setText(getString(R.string.themes_state, active));
     }
 
     /** The night filter follows the sun while it is on; off stops the layer and its service at once. */
@@ -421,6 +434,7 @@ public final class LauncherSettingsActivity extends Activity {
                         : getString(R.string.wallpaper_theme_default)));
         openOnStartChoice.setText(getString(R.string.open_on_start_state, openOnStartLabel()));
         followThemeChoice.setSelected(!hasOnTvChoices());
+        refreshTheme();
         refreshNight();
     }
 
