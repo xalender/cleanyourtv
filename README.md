@@ -19,6 +19,11 @@
   <a href="docs/PRESS.md"><img src="docs/card.jpg" alt="529 TV models · 145 brands · 32 languages · 575 KB launcher. Featured in TechCrunch, TechRadar, Tom's Guide, Mashable, Android Authority, XDA, FlatpanelsHD, It's FOSS, Phandroid, GIGAZINE, Xataka, WinFuture, Frandroid, Macitynet, Techaeris, TechPP and 579 more: 595 articles from 58 countries. Before: stock Google TV home with a sponsored ad. After: the Clean Your TV launcher. #1 trending repo of the week, Oct 19–25 2026, via trendshift.io." width="800"></a>
 </p>
 
+> **This is a personal fork.** It follows the upstream `main` and carries two additions of its own to
+> the launcher, documented under [The launcher](#the-launcher): **remote buttons you edit on the TV**
+> and a **night filter that follows the sun**. It was built for one set, a Siragon 58DA7000 (KTC
+> `KTC_SIRAGON_4K_SA_21V2`, Android TV 11). Everything else here is upstream's work, unchanged.
+
 ## Start here
 
 | You have | Go to |
@@ -275,7 +280,7 @@ debloat list. What the audit cannot do is prove intent: [docs/privacy.md](docs/p
 
 ## The launcher
 
-A small native home screen for Android TV: **about 575 KB**, plain Java, built for TVs with 1 GB of RAM.
+A small native home screen for Android TV: **about 596 KB**, plain Java, built for TVs with 1 GB of RAM.
 No blur, no video, no network permission, no background services. The **TV** needs Android 8.0 (API 26)
 or newer, the `minSdk` in [`launcher/app/build.gradle`](launcher/app/build.gradle); what is left on an older
 set is in [Troubleshooting](docs/TROUBLESHOOTING.md).
@@ -292,11 +297,44 @@ set is in [Troubleshooting](docs/TROUBLESHOOTING.md).
 | **Add-ons** | Optional apps that plug in as module cards, kept in [`addons/`](addons/) and never built into the launcher |
 | **Clock screensaver** | A drifting clock over the glow, so nothing burns in |
 | **Remote keys** | Keeps the Input, YouTube and gear buttons working after the stock launcher is gone |
+| **Remote buttons** | Fork only: pick what each remote button opens on the TV itself, without a rebuild |
+| **Night filter** | Fork only: a warm layer over every app that follows the sun, off by day |
 
 Themes, switches and add-ons together, with screenshots: [cleanyour.tv/addons](https://cleanyour.tv/addons).
 
 **More:** [docs/launcher.md](docs/launcher.md) has the launcher settings page row by row, changing the
 default home, the languages, remote keys, the Clock screensaver, navigation and building it yourself.
+
+<a id="this-fork-buttons-and-the-night-filter"></a>
+<details>
+<summary><b>This fork: remote buttons and the night filter</b></summary>
+
+Two additions to the launcher, both inside the same APK, both with no network permission and no second app.
+
+| What | How it works |
+|---|---|
+| **Remote buttons** | Launcher settings, *Remote buttons*: the list shows every button already mapped and what it
+opens. OK on one changes it to an app, an action (input menu, mute, sleep, screensaver, TV settings, Wi-Fi, app
+library) or nothing at all; *Add a button* takes the next press on the remote. The answers are kept in the
+launcher's own settings (`app_keys_own`) and win over `config.xml` and over any theme for the same button, so a
+button changes without a rebuild or a theme reset, and *Back to the theme's buttons* deletes them. The buttons
+helper reads the list again the moment it is saved. |
+| **Night filter** | A warm amber layer over every app whose strength follows the sun: it starts twenty minutes
+before sunset, climbs to the chosen strength over the chosen fade-in, stays at night, and is gone half an hour
+after sunrise. Settings: on or off, 20 to 60 % (30 % by default) and a fade-in of 30 minutes to 4 hours (2 hours
+by default). It never takes focus or keys, so the remote keeps working; it is a foreground service with a silent
+notification and it comes back after a reboot or an update. |
+
+Both need the launcher to hold a permission the TV may hide: the night filter draws over other apps
+(`SYSTEM_ALERT_WINDOW`, granted with `appops` by `install.ps1` in this fork's sibling folder), and the buttons
+need the launcher's accessibility helper, which `restore_key_services` puts back on its own after a force stop.
+
+What it cannot do: the sunset and sunrise times come from `latitude` and `longitude` in
+[`config.xml`](launcher/app/src/main/res/values/config.xml) (Caracas in this fork), worked out offline, so moving
+the TV without editing them leaves the filter on another city's sun. Video that is tunnelled or HDR may play in a
+separate layer the filter does not tint.
+
+</details>
 
 <a id="your-own-photos-as-the-background"></a>
 <details>

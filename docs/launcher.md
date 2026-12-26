@@ -73,6 +73,14 @@ and from the first step it leaves the menu. An empty dock place has no menu.
 The launcher's own page has these rows, top to bottom:
 
 - **Reorder apps**, only with `launcher_settings_button`, the same as the menu's.
+- **Remote buttons**, this fork only: opens the list of buttons the remote already sends to the launcher,
+  with what each one opens. OK on a row changes it to an app, an action (**Input menu**, **Mute**, **Sleep
+  (standby)**, **Screensaver**, **TV settings**, **Wi-Fi settings**, **App library**), **Do not open
+  anything**, or back to the theme's answer. **Add a button** takes the next press on the remote, and
+  **Back to the theme's buttons** deletes the list. The answer is saved in the launcher's own settings and
+  wins over `app_keys` in `config.xml` and over any theme for the same button, so nothing is rebuilt; the
+  accessibility helper reads it again at once. Without that helper the row says so and offers to open the
+  TV's accessibility page.
 - **Apps per row** 4, 5, 6 or 7; **Rows below dock** 0 to 3, how many rows of tiles stay visible under the
   dock band; **Dock band opacity** 100%, 70%, 50% or 30%. The last two only do anything while the dock is
   its own row (`dock_row`, on by default).
@@ -85,6 +93,13 @@ The launcher's own page has these rows, top to bottom:
   transitions; they may use more memory) once animations are on.
 - **Open on start**, only with `open_on_start_choice`: Off, or an app that opens instead of Home the first
   time Home comes up after the TV starts. Once per boot, so Home and Back still reach the launcher.
+- **Night filter**, this fork only: **Night filter: on/off**, **Strength at night** 20 to 60 %, 30 % by
+  default and **Fade-in after sunset** (30 minutes to 4 hours, 2 hours by default). The warm layer starts
+  twenty minutes before sunset, reaches the chosen strength over the fade-in, stays at night and is gone
+  half an hour after sunrise; the times come from `latitude` and `longitude` in `config.xml`, offline. It
+  draws over other apps, so the TV must allow that: **Allow drawing over other apps** appears while it does
+  not, and `install.ps1` grants it with `appops`. A silent notification stays while the filter runs, and
+  the layer comes back after a reboot or an update.
 - **Follow theme (reset on-TV choices)**, which clears every choice above. Pushing or resetting a theme
   clears them too.
 - **Choose default home** opens Android's home picker, and **TV system settings** the TV's own settings

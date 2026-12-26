@@ -195,7 +195,7 @@
     <!-- Filtro nocturno: capa cálida que sigue al sol. -->
     <string name="night_glow">Filtro nocturno</string>
     <string name="night_glow_state">Filtro nocturno: %1$s</string>
-    <string name="night_strength">Intensidad de noche: %1$d%%</string>
+    <string name="night_strength">Intensidad de noche: %1$s</string>
     <string name="night_ramp">Fundido tras la puesta de sol: %1$s</string>
     <string name="night_ramp_title">Cuánto tarda el fundido</string>
     <string name="night_ramp_minutes">%1$d min</string>

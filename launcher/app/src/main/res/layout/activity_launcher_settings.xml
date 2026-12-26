@@ -137,14 +137,6 @@
             android:textSize="14sp" />
 
         <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="26dp"
-            android:text="@string/night_glow"
-            android:textColor="#FFFFFFFF"
-            android:textSize="20sp" />
-
-        <TextView
             android:id="@+id/nightChoice"
             style="@style/SettingsRow"
             android:layout_marginTop="10dp" />

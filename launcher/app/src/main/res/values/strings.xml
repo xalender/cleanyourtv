@@ -204,7 +204,7 @@
     <!-- Night filter (NightGlowService): a warm layer that follows the sun. -->
     <string name="night_glow">Night filter</string>
     <string name="night_glow_state">Night filter: %1$s</string>
-    <string name="night_strength">Strength at night: %1$d%%</string>
+    <string name="night_strength">Strength at night: %1$s</string>
     <string name="night_ramp">Fade-in after sunset: %1$s</string>
     <string name="night_ramp_title">How long the fade-in takes</string>
     <string name="night_ramp_minutes">%1$d min</string>

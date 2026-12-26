@@ -330,7 +330,7 @@ public final class LauncherSettingsActivity extends Activity {
         boolean on = choices.getBoolean(NightGlowService.KEY_ON, true);
         nightChoice.setText(getString(R.string.night_glow_state, getString(on ? R.string.on : R.string.off)));
         nightStrengthChoice.setText(getString(R.string.night_strength,
-                choices.getInt(NightGlowService.KEY_PERCENT, NightGlow.DEFAULT_PERCENT)));
+                choices.getInt(NightGlowService.KEY_PERCENT, NightGlow.DEFAULT_PERCENT) + "%"));
         nightRampChoice.setText(getString(R.string.night_ramp, rampLabel(
                 choices.getInt(NightGlowService.KEY_RAMP, NightGlow.DEFAULT_RAMP))));
         nightStrengthChoice.setEnabled(on);
